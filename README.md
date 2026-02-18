@@ -2,6 +2,8 @@
 
 A minimal, fast personal blog and portfolio built with [Astro](https://astro.build). Features dark/light theme toggle, markdown-based blog posts, and a clean single-page layout with sections for posts, about, projects, and contact.
 
+<img width="1788" height="2146" alt="image" src="https://github.com/user-attachments/assets/d1843229-897c-4dd7-b785-01c81ad33ae6" />
+
 ## Features
 
 - **Astro 5** — static site generation with zero client-side JS by default
