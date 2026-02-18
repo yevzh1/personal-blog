@@ -1,0 +1,27 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: Date;
+  readTime: string;
+}
+
+const { slug, title, excerpt, date, readTime } = Astro.props;
+
+const formatted = date.toLocaleDateString('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
+---
+
+<a href={`/posts/${slug}`} class="post-card">
+  <div class="post-meta">
+    <time datetime={date.toISOString()}>{formatted}</time>
+    <span class="dot">&middot;</span>
+    <span>{readTime}</span>
+  </div>
+  <h3 class="post-title">{title}</h3>
+  <p class="post-excerpt">{excerpt}</p>
+</a>

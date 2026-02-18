@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const posts = (await getCollection('posts'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<Base title="All Posts — Your Name">
+  <section class="section">
+    <h2 class="section-title">all posts</h2>
+    <div class="posts-list">
+      {posts.map(post => (
+        <PostCard
+          slug={post.id}
+          title={post.data.title}
+          excerpt={post.data.excerpt}
+          date={post.data.date}
+          readTime={post.data.readTime}
+        />
+      ))}
+    </div>
+  </section>
+</Base>
